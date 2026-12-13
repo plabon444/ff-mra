@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF MRA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090c;color:white;font-family:Arial}
+header{background:#17171c;padding:22px;border-bottom:1px solid #333}
+h1{margin:0;color:#ed2735}
+small{color:#aaa}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{background:#18181f;border:1px solid #38383f;border-radius:14px;padding:17px;margin:13px 0}
+button{background:#e52232;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;margin:7px 0;background:#25252c;color:white;border:1px solid #444;border-radius:8px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{min-height:105px;text-align:left;background:#19191f;border:1px solid #a92835}
+.page{display:none}
+.page.active{display:block}
+.back{background:#333;margin-bottom:12px}
+.full{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>FF MRA</h1>
+<small>ADMIN: PLABON | HELP: 01705319045</small>
+</header>
+<div class="container">
+
+<section id="login" class="page active">
+<div class="card">
+<h2>Welcome to FF MRA</h2>
+<input id="account" placeholder="Gmail / Mobile Number">
+<input id="password" type="password" placeholder="Password">
+<button class="full" onclick="login()">SIGN IN</button>
+</div>
+</section>
+
+<section id="home" class="page">
+<h2>ARENA MENU</h2>
+<div class="card">
+<h3>HELP NUMBER</h3>
+<h2>01705319045</h2>
+ADMIN PLABON
+</div>
+<div class="menu">
+<button onclick="show('squad')">👥<br>SQUAD CREATE</button>
+<button onclick="show('scrim')">⚡<br>SCRIM / BLAST</button>
+<button onclick="show('champion')">🏆<br>CHAMPION RUSH</button>
+<button onclick="show('achieve')">⭐<br>ACHIEVE</button>
+</div>
+<div class="card">
+<h3>ADMIN PANEL</h3>
+<p>PLABON & authorized moderators</p>
+<button onclick="admin()">ADMIN PANEL</button>
+</div>
+</section>
+
+<section id="squad" class="page">
+<button class="back" onclick="show('home')">← BACK</button>
+<h2>SQUAD CREATE</h2>
+<div class="card">
+<input id="team" placeholder="Team Name">
+<input id="tag" placeholder="Team Tag">
+<input id="leader" placeholder="Team Leader">
+<input id="phone" placeholder="Contact Number">
+<input id="email" placeholder="Gmail">
+<h3>5 PLAYER ROSTER</h3>
+<div id="players"></div>
+<button class="full" onclick="saveSquad()">SAVE SQUAD</button>
+</div>
+<div id="squadResult"></div>
+</section>
+
+<section id="scrim" class="page">
+<button class="back" onclick="show('home')">← BACK</button>
+<h2>SCRIM / BLAST</h2>
+<div id="scrimMaps"></div>
+</section>
+
+<section id="champion" class="page">
+<button class="back" onclick="show('home')">← BACK</button>
+<h2>CHAMPION RUSH</h2>
+<div id="championMaps"></div>
+</section>
+
+<section id="achieve" class="page">
+<button class="back" onclick="show('home')">← BACK</button>
+<h2>TEAM ACHIEVE</h2>
+<div class="card">
+<input id="achTeam" placeholder="Team Name">
+<input id="achEvent" placeholder="Tournament Name">
+<input id="achRank" placeholder="Position / Rank">
+<input id="achPrize" placeholder="Prize / Achievement">
+<input id="achDate" type="date">
+<button class="full" onclick="saveAchievement()">SAVE ACHIEVEMENT</button>
+</div>
+<div id="achResult"></div>
+</section>
+
+<section id="admin" class="page">
+<button class="back" onclick="show('home')">← BACK</button>
+<h2>ADMIN PANEL</h2>
+<div class="card">
+<h3>PLABON</h3>
+<p>Admin controls prototype</p>
+<button onclick="editMaps()">EDIT MAPS</button>
+</div>
+</section>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function login(){
+if(!account.value||!password.value){alert('Fill all fields');return;}
+alert('Demo login only. Real authentication is not connected.');
+show('home');
+}
+function admin(){show('admin');}
+function safe(v){
+return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function makePlayers(){
+let h='';
+for(let i=1;i<=5;i++){
+h+=`<input placeholder="Player ${i} Name"><input placeholder="Player ${i} UID">`;
+}
+players.innerHTML=h;
+}
+function saveSquad(){
+if(!team.value){alert('Enter team name');return;}
+squadResult.innerHTML='<div class="card"><h3>'+safe(team.value)+'</h3><p>Tag: '+safe(tag.value)+'</p><p>Leader: '+safe(leader.value)+'</p><p>Contact: '+safe(phone.value)+'</p><p>Gmail: '+safe(email.value)+'</p><p>Demo form completed.</p></div>';
+}
+let scrim=['Bermuda','Purgatory','Kalahari'];
+let champion=['Bermuda','Purgatory','Kalahari','Nexterra','Alpine','Solara'];
+function renderMaps(){
+scrimMaps.innerHTML=scrim.map(m=>`<div class="card"><h3>${safe(m)}</h3><button onclick="registerMap('${m}')">REGISTER</button></div>`).join('');
+championMaps.innerHTML=champion.map(m=>`<div class="card"><h3>${safe(m)}</h3><button onclick="registerMap('${m}')">REGISTER</button></div>`).join('');
+}
+function registerMap(m){alert(m+' selected. Demo only.');}
+function editMaps(){
+let type=prompt('Type SCRIM or CHAMPION');
+let list=type?.toUpperCase()==='SCRIM'?scrim:type?.toUpperCase()==='CHAMPION'?champion:null;
+if(!list)return alert('Invalid selection');
+let result=prompt('Map names separated by commas',list.join(','));
+if(result!==null){list.splice(0,list.length,...result.split(',').map(x=>x.trim()).filter(Boolean));renderMaps();}
+}
+function saveAchievement(){
+if(!achTeam.value||!achEvent.value||!achRank.value){alert('Fill required fields');return;}
+achResult.innerHTML='<div class="card"><h3>'+safe(achTeam.value)+'</h3><p>'+safe(achEvent.value)+'</p><p>Rank: '+safe(achRank.value)+'</p><p>'+safe(achPrize.value)+'</p><p>'+safe(achDate.value)+'</p></div>';
+}
+makePlayers();
+renderMaps();
+</script>
+</body>
+</html>
